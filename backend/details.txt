@@ -1,0 +1,9 @@
+cd C:\Users\LENOVO\Desktop\jobportal\backend
+env\Scripts\activate
+python manage.py flush
+# Type 'yes' when prompted
+python manage.py makemigrations home
+python manage.py migrate
+python manage.py createsuperuser
+# Fill in email and password when prompted
+python manage.py runserve

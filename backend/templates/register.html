@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - SafeDrive AI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: rgba(26, 58, 95, 0.9);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+            margin-left: 10px;
+        }
+        
+        .logo-icon {
+            font-size: 2rem;
+            color: #4CAF50;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 2rem;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: #4CAF50;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: 
+                linear-gradient(rgba(26, 58, 95, 0.85), rgba(44, 82, 130, 0.85)),
+                url('https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80') center/cover no-repeat;
+            color: white;
+            padding: 8rem 0 5rem;
+            text-align: center;
+            position: relative;
+        }
+        
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+        }
+        
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        
+        .btn {
+            padding: 0.8rem 1.5rem;
+            border-radius: 4px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+        
+        .btn-primary {
+            background-color: #4CAF50;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #3d8b40;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn-secondary {
+            background-color: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .btn-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Registration Section */
+        .registration-section {
+            padding: 5rem 0;
+            background-color: #f5f7fa;
+            position: relative;
+        }
+        
+        .registration-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                url('https://images.unsplash.com/photo-1518709268805-4e9042af2176?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2069&q=80') center/cover no-repeat;
+            opacity: 0.03;
+            z-index: 0;
+        }
+        
+        .registration-section .container {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .registration-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .registration-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 2.5rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .registration-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .registration-card h3 {
+            color: #1a3a5f;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            text-align: center;
+        }
+        
+        .registration-card p {
+            margin-bottom: 2rem;
+            color: #666;
+            text-align: center;
+        }
+        
+        .registration-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        
+        .form-group {
+            text-align: left;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #1a3a5f;
+        }
+        
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #1a3a5f;
+            box-shadow: 0 0 0 2px rgba(26, 58, 95, 0.1);
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 1rem;
+        }
+        
+        .form-row .form-group {
+            flex: 1;
+        }
+        
+        .auto-generated {
+            background-color: #f0f4f8;
+            color: #666;
+            cursor: not-allowed;
+        }
+        
+        .form-note {
+            background-color: #f8f9fa;
+            padding: 1rem;
+            border-radius: 4px;
+            border-left: 4px solid #4CAF50;
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 1rem;
+        }
+        
+        .registration-options {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .register-btn {
+            padding: 0.8rem 1.5rem;
+            border-radius: 4px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            background-color: #1a3a5f;
+            color: white;
+        }
+        
+        .register-btn:hover {
+            background-color: #0f2741;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .login-link {
+            margin-top: 1.5rem;
+            color: #666;
+            text-align: center;
+        }
+        
+        .login-link a {
+            color: #1a3a5f;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .login-link a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #1a3a5f;
+            color: white;
+            padding: 3rem 0 1.5rem;
+            position: relative;
+        }
+        
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80') center/cover no-repeat;
+            opacity: 0.05;
+            z-index: 0;
+        }
+        
+        footer .container {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-logo h3 {
+            margin-bottom: 1rem;
+        }
+        
+        .footer-links h4 {
+            margin-bottom: 1rem;
+            color: #4CAF50;
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links ul li {
+            margin-bottom: 0.5rem;
+        }
+        
+        .footer-links ul li a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links ul li a:hover {
+            color: #4CAF50;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                gap: 2rem;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .hero {
+                padding: 7rem 0 4rem;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <span class="logo-icon">🚗</span>
+                <h1>SafeDrive AI</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="{% url 'home' %}">Home</a></li>
+                    <li><a href="{% url 'home' %}#features">Features</a></li>
+                    <li><a href="{% url 'home' %}#auth">Sign In</a></li>
+                    <li><a href="{% url 'home' %}#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h2>Driver Registration</h2>
+            <p>Register as a driver to access the SafeDrive AI monitoring system and enhance your driving safety.</p>
+            <div class="cta-buttons">
+                <a href="#registration" class="btn btn-primary">Register Now</a>
+                <a href="{% url 'home' %}#auth" class="btn btn-secondary">Back to Sign In</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Section -->
+    <section class="registration-section" id="registration">
+        <div class="container">
+            <div class="registration-container">
+                <div class="registration-card">
+                    <h3>Create Driver Account</h3>
+                    <p>Fill in the details below to register as a driver</p>
+                    
+                    <div class="form-note">
+                        <p><strong>Note:</strong> Your Driver ID will be automatically generated after registration.</p>
+                    </div>
+
+                    {% if messages %}
+                    <div class="messages" style="margin-bottom: 20px;">
+                        {% for message in messages %}
+                        <div class="alert" style="padding: 12px; border-radius: 6px; font-weight: 500; text-align: center;
+                            {% if message.tags == 'error' %}background-color: rgba(220, 38, 38, 0.1); color: #ef4444; border: 1px solid rgba(220, 38, 38, 0.2);
+                            {% elif message.tags == 'success' %}background-color: rgba(16, 185, 129, 0.1); color: #10b981; border: 1px solid rgba(16, 185, 129, 0.2);{% endif %}">
+                            {{ message }}
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+
+                    <form class="registration-form" id="driverRegistrationForm" action="{% url 'registration' %}" method="POST" enctype="multipart/form-data" autocomplete="off">
+                        {% csrf_token %}
+
+                        <!-- <div class="form-group">
+                            <label for="driver_id">Driver ID</label>
+                            <input type="text" id="driver_id" class="auto-generated" name="driver_id" value="Auto-generated after registration" disabled>
+                        </div> -->
+                        
+                        <div class="form-group">
+                            <label for="driver_name">Full Name *</label>
+                            <input type="text" id="driver_name" name="full_name" placeholder="Enter your full name" required>
+                        </div>
+
+                         <div class="form-group">
+                            <label for="contact_info">Contact Information *</label>
+                            <input type="text" id="contact_info" name="phone_no" placeholder="Phone number" pattern="\d{10}" title="Please enter exactly 10 digits" maxlength="10" minlength="10" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email *</label>
+                            <input type="email" id="email_id" name="email" placeholder="email" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="license_info">License Information *</label>
+                            <input type="text" id="license_info" name="license_no" placeholder="Driver's license number" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="license_image">License Image *</label>
+                            <input type="file" id="license_image" name="license_image" accept="image/*" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="password">Password *</label>
+                            <input type="password" id="password" name="password" placeholder="password" required>
+                        </div>
+
+                        
+                        
+                        <div class="registration-options">
+                            <button type="submit" class="register-btn">
+                                <span>📝</span> Register as Driver
+                            </button>
+                        </div>
+                    </form>
+                    
+                    <div class="login-link">
+                        <p>Already have an account? <a href="{% url 'home' %}#auth">Sign in here</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h3>SafeDrive AI</h3>
+                    <p>AI-Powered Real-Time Driver Monitoring System</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="{% url 'home' %}#features">Features</a></li>
+                        <li><a href="{% url 'home' %}#auth">Sign In</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Contact Info</h4>
+                    <ul>
+                        <li>Dept of CSE, NiCE, Meloor</li>
+                        <li>Main Project '25</li>
+                        <li>NIE22CS017, NIE22CS036, NIE22CS041</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 SafeDrive AI. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Reset form on page load (specifically when navigating back)
+        window.addEventListener('pageshow', function (event) {
+            if (event.persisted || (window.performance && window.performance.navigation.type == 2)) {
+                const form = document.getElementById('driverRegistrationForm');
+                if(form) form.reset();
+            }
+        });
+
+        // Form submission handler with javascript validation for license format
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('driverRegistrationForm');
+            const licenseInput = document.getElementById('license_info');
+            
+            form.addEventListener('submit', function(e) {
+                const licensePattern = /^[A-Z]{2}[-\s]?[0-9]{2}[-\s]?(19|20)[0-9]{2}[-\s]?[0-9]{6,7}$/;
+                
+                if (!licensePattern.test(licenseInput.value)) {
+                    e.preventDefault(); // Stop form submission
+                    
+                    // Look for existing messages container or create one
+                    let messagesContainer = document.querySelector('.messages');
+                    if (!messagesContainer) {
+                        messagesContainer = document.createElement('div');
+                        messagesContainer.className = 'messages';
+                        messagesContainer.style.marginBottom = '20px';
+                        form.parentNode.insertBefore(messagesContainer, form);
+                    }
+                    
+                    // Display error explicitly
+                    messagesContainer.innerHTML = `
+                        <div class="alert" style="padding: 12px; border-radius: 6px; font-weight: 500; text-align: center;
+                            background-color: rgba(220, 38, 38, 0.1); color: #ef4444; border: 1px solid rgba(220, 38, 38, 0.2);">
+                            Invalid Driver's License format. Example format: MH-14-2011-0062821
+                        </div>
+                    `;
+                    
+                    // Smooth scroll to top of form
+                    messagesContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1717 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Driver Dashboard | SafeDrive AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #1a3a5f;
+            --secondary-color: #4CAF50;
+            --accent-color: #3b82f6;
+            --accent-light: #60a5fa;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --success-color: #10b981;
+            --background-color: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.8);
+            --card-bg-solid: #1e293b;
+            --text-main: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --border-color: rgba(148, 163, 184, 0.1);
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --driver-gradient: linear-gradient(135deg, #1e40af, #3b82f6);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+            color: var(--text-main);
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background Elements */
+        .bg-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .bg-element {
+            position: absolute;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 50%;
+            opacity: 0.1;
+            animation: float 20s infinite linear;
+        }
+
+        .bg-element:nth-child(1) {
+            width: 300px;
+            height: 300px;
+            top: -100px;
+            left: -100px;
+            animation-delay: 0s;
+        }
+
+        .bg-element:nth-child(2) {
+            width: 200px;
+            height: 200px;
+            top: 50%;
+            right: -50px;
+            animation-delay: -5s;
+            animation-direction: reverse;
+        }
+
+        .bg-element:nth-child(3) {
+            width: 150px;
+            height: 150px;
+            bottom: -50px;
+            left: 20%;
+            animation-delay: -10s;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+
+            25% {
+                transform: translate(50px, 50px) rotate(90deg);
+            }
+
+            50% {
+                transform: translate(0, 100px) rotate(180deg);
+            }
+
+            75% {
+                transform: translate(-50px, 50px) rotate(270deg);
+            }
+
+            100% {
+                transform: translate(0, 0) rotate(360deg);
+            }
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(90deg, rgba(26, 58, 95, 0.95) 0%, rgba(15, 23, 42, 0.95) 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .header-content {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 0 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            position: relative;
+        }
+
+        .logo-icon {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            filter: drop-shadow(0 0 10px rgba(76, 175, 80, 0.3));
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                filter: drop-shadow(0 0 5px rgba(76, 175, 80, 0.3));
+            }
+
+            50% {
+                filter: drop-shadow(0 0 15px rgba(76, 175, 80, 0.6));
+            }
+
+            100% {
+                filter: drop-shadow(0 0 5px rgba(76, 175, 80, 0.3));
+            }
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, #fff 0%, var(--accent-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .driver-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 12px;
+            background: rgba(34, 197, 94, 0.15);
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            border: 1px solid rgba(34, 197, 94, 0.3);
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--success-color);
+            border-radius: 50%;
+            animation: blink 2s infinite;
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+        .profile-btn {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+        }
+
+        .profile-btn:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            background: var(--driver-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 10px rgba(59, 130, 246, 0.3);
+        }
+
+        .logout-btn {
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.2), rgba(220, 38, 38, 0.1));
+            color: #fecaca;
+            padding: 10px 22px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            box-shadow: 0 4px 15px rgba(239, 68, 68, 0.1);
+        }
+
+        .logout-btn:hover {
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.3), rgba(220, 38, 38, 0.2));
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(239, 68, 68, 0.2);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1600px;
+            margin: 90px auto 0;
+            padding: 30px;
+        }
+
+        /* Welcome Banner */
+        .welcome-banner {
+            background: var(--driver-gradient),
+                url('https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80') center/cover no-repeat;
+            color: white;
+            padding: 3rem;
+            border-radius: 20px;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .welcome-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transform: translateX(-100%);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% {
+                transform: translateX(-100%);
+            }
+
+            100% {
+                transform: translateX(100%);
+            }
+        }
+
+        .welcome-banner h2 {
+            font-size: 2.8rem;
+            margin-bottom: 1rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, #fff 0%, #dbeafe 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .welcome-banner p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 700px;
+        }
+
+        /* Stats Overview */
+        .stats-overview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--glass-border);
+            transition: all 0.4s;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--accent-color), var(--secondary-color));
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .stat-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            flex-shrink: 0;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .stat-card.hours .stat-icon {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            color: white;
+        }
+
+        .stat-card.score .stat-icon {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+        }
+
+        .stat-card.trips .stat-icon {
+            background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+            color: white;
+        }
+
+        .stat-card.rating .stat-icon {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: white;
+        }
+
+        .stat-info h3 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 0.25rem;
+            color: white;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .stat-info p {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        .stat-trend {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.85rem;
+            margin-top: 5px;
+        }
+
+        .trend-up {
+            color: var(--success-color);
+        }
+
+        .trend-down {
+            color: var(--danger-color);
+        }
+
+        /* Dashboard Grid */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--glass-border);
+            transition: all 0.4s;
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at top right, rgba(59, 130, 246, 0.1), transparent 70%);
+            pointer-events: none;
+        }
+
+        .card:hover {
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            transform: translateY(-5px);
+        }
+
+        /* Profile Section */
+        .profile-card {
+            grid-column: span 8;
+            background: var(--driver-gradient);
+            color: white;
+            border: none;
+            display: grid;
+            grid-template-columns: auto 1fr auto;
+            gap: 2.5rem;
+            align-items: center;
+        }
+
+        .profile-avatar {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.1));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3.5rem;
+            font-weight: bold;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            border: 4px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .profile-info h3 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .profile-info p {
+            opacity: 0.9;
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .profile-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-top: 1rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .profile-stats {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .profile-stat-item {
+            text-align: center;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .stat-value {
+            font-size: 2.2rem;
+            font-weight: 800;
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* Safety Score */
+        .score-card {
+            grid-column: span 4;
+            text-align: center;
+        }
+
+        .score-circle-container {
+            position: relative;
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 2rem;
+        }
+
+        .score-circle-bg {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+
+            background: conic-gradient(var(--success-color) 0% {{ safety_score|default:"85" }}%, rgba(255, 255, 255, 0.1) {{ safety_score|default:"85" }}% 100%);
+            position: relative;
+            box-shadow: 0 10px 30px rgba(34, 197, 94, 0.2);
+        }
+
+        .score-circle-inner {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            width: calc(100% - 30px);
+            height: calc(100% - 30px);
+            background: var(--card-bg);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .score-value {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--success-color);
+            line-height: 1;
+        }
+
+        .score-label {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            margin-top: 0.5rem;
+        }
+
+        .score-description {
+            color: var(--success-color);
+            font-weight: 600;
+            font-size: 1.2rem;
+            margin-top: 1rem;
+        }
+
+        /* Analytics */
+        .analytics-card {
+            grid-column: span 4;
+        }
+
+        .metric-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.2rem;
+            padding: 1rem;
+            background: rgba(15, 23, 42, 0.5);
+            border-radius: 12px;
+            transition: background 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .metric-row::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, rgba(59, 130, 246, 0.1), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.5s;
+        }
+
+        .metric-row:hover::before {
+            transform: translateX(0);
+        }
+
+        .metric-row:hover {
+            background: rgba(59, 130, 246, 0.1);
+            transform: translateX(5px);
+        }
+
+        .metric-value {
+            font-weight: 700;
+            color: white;
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .progress-container {
+            margin-top: 1.5rem;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .progress-bar {
+            height: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            overflow: hidden;
+            margin-top: 1rem;
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--secondary-color), var(--accent-color));
+            border-radius: 5px;
+            transition: width 1.5s ease-in-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transform: translateX(-100%);
+            animation: progressShine 2s infinite;
+        }
+
+        @keyframes progressShine {
+            0% {
+                transform: translateX(-100%);
+            }
+
+            100% {
+                transform: translateX(100%);
+            }
+        }
+
+        /* Alerts Section */
+        .alerts-card {
+            grid-column: span 4;
+        }
+
+        .section-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--border-color);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100px;
+            height: 2px;
+            background: linear-gradient(90deg, var(--secondary-color), transparent);
+        }
+
+        .section-title h2 {
+            font-size: 1.5rem;
+            color: white;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-title h2 i {
+            color: var(--secondary-color);
+        }
+
+        .alert-item {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            padding: 1.2rem;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+            background: rgba(15, 23, 42, 0.5);
+            border-left: 4px solid var(--accent-color);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .alert-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, rgba(59, 130, 246, 0.1), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.5s;
+        }
+
+        .alert-item:hover::before {
+            transform: translateX(0);
+        }
+
+        .alert-item:hover {
+            transform: translateX(8px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .alert-item.warning {
+            border-left-color: var(--warning-color);
+        }
+
+        .alert-item.danger {
+            border-left-color: var(--danger-color);
+        }
+
+        .alert-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .alert-item:nth-child(odd) .alert-icon {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            color: white;
+        }
+
+        .alert-item:nth-child(even) .alert-icon {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: white;
+        }
+
+        .alert-msg {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: white;
+            margin-bottom: 0.3rem;
+        }
+
+        .alert-time {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            opacity: 0.8;
+        }
+
+        /* Incident History */
+        .history-card {
+            grid-column: span 8;
+        }
+
+        .table-container {
+            overflow: hidden;
+            border-radius: 12px;
+            margin-top: 1rem;
+            border: 1px solid var(--border-color);
+            background: rgba(15, 23, 42, 0.5);
+        }
+
+        .incidents-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .incidents-table th {
+            background: rgba(15, 23, 42, 0.8);
+            color: var(--text-secondary);
+            font-weight: 600;
+            padding: 1.2rem;
+            text-align: left;
+            border-bottom: 2px solid var(--border-color);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            position: sticky;
+            top: 0;
+        }
+
+        .incidents-table td {
+            padding: 1.5rem 1.2rem;
+            border-bottom: 1px solid var(--border-color);
+            transition: background 0.3s;
+        }
+
+        .incidents-table tr {
+            transition: all 0.3s;
+        }
+
+        .incidents-table tr:hover {
+            background: rgba(59, 130, 246, 0.05);
+            transform: scale(1.01);
+        }
+
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .status-badge.reviewed {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+        }
+
+        .status-badge.pending {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: white;
+        }
+
+        .status-badge.critical {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: white;
+        }
+
+        .incident-image {
+            width: 80px;
+            height: 80px;
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .incident-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+
+        .incident-image:hover img {
+            transform: scale(1.2);
+        }
+
+        .incident-image-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .incident-image:hover .incident-image-overlay {
+            opacity: 1;
+        }
+
+        /* Safety Tips */
+        .tips-card {
+            grid-column: span 4;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(5, 150, 105, 0.05));
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        .tip-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 1.5rem;
+            padding: 1.2rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tip-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--secondary-color), var(--accent-color));
+        }
+
+        .tip-item:hover {
+            transform: translateX(10px);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .tip-icon {
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+            flex-shrink: 0;
+            margin-top: 5px;
+        }
+
+        .tip-text {
+            font-size: 0.95rem;
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(180deg, transparent, rgba(15, 23, 42, 0.9));
+            color: white;
+            padding: 3rem 0 2rem;
+            margin-top: 4rem;
+            position: relative;
+            border-top: 1px solid var(--glass-border);
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80') center/cover no-repeat;
+            opacity: 0.03;
+            z-index: -1;
+        }
+
+        footer .container {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+
+        .system-status {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .status-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .status-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .status-dot.online {
+            background: var(--success-color);
+            box-shadow: 0 0 10px var(--success-color);
+            animation: pulse 2s infinite;
+        }
+
+        .status-dot.warning {
+            background: var(--warning-color);
+            box-shadow: 0 0 10px var(--warning-color);
+        }
+
+        .copyright {
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9rem;
+        }
+
+        /* Navigation Menu */
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            padding: 8px 16px;
+            border-radius: 8px;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-link.active {
+            background: rgba(59, 130, 246, 0.2);
+            color: #93c5fd;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: white;
+            font-size: 0.7rem;
+            padding: 3px 7px;
+            border-radius: 50%;
+            border: 2px solid var(--primary-color);
+            min-width: 22px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(239, 68, 68, 0.3);
+            animation: pulse 1.5s infinite;
+        }
+
+        /* Responsive */
+        @media (max-width: 1400px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .profile-card,
+            .score-card,
+            .alerts-card,
+            .analytics-card,
+            .history-card,
+            .tips-card {
+                grid-column: span 1;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .container {
+                padding: 20px;
+                margin-top: 100px;
+            }
+
+            .welcome-banner {
+                padding: 2rem;
+            }
+
+            .welcome-banner h2 {
+                font-size: 2.2rem;
+            }
+
+            .welcome-banner p {
+                font-size: 1rem;
+            }
+
+            .stats-overview {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .profile-card {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 2rem;
+            }
+
+            .profile-stats {
+                flex-direction: row;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                padding: 1rem;
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .user-info {
+                width: 100%;
+                justify-content: space-between;
+                flex-wrap: wrap;
+            }
+
+            .nav-menu {
+                order: 1;
+                width: 100%;
+                justify-content: center;
+                margin-top: 1rem;
+            }
+
+            .stats-overview {
+                grid-template-columns: 1fr;
+            }
+
+            .incidents-table th:nth-child(4),
+            .incidents-table td:nth-child(4) {
+                display: none;
+            }
+
+            .system-status {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+
+            .incidents-table th:nth-child(3),
+            .incidents-table td:nth-child(3) {
+                display: none;
+            }
+
+            .profile-stats {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Animated Background Elements -->
+    <div class="bg-elements">
+        <div class="bg-element"></div>
+        <div class="bg-element"></div>
+        <div class="bg-element"></div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <span class="logo-icon">🚗</span>
+                <h1>SafeDrive AI</h1>
+            </div>
+            <div class="user-info">
+                <nav class="nav-menu">
+                    <a href="{% url 'logout' %}" class="nav-link">
+                        <i class="fas fa-home"></i> Home
+                    </a>
+                    <a href="{% url 'driver_chat' %}" class="nav-link active">
+                        <i class="fas fa-comment-alt"></i> Chat
+                        {% if unread_count > 0 %}
+                        <span class="notification-badge">{{ unread_count }}</span>
+                        {% endif %}
+                    </a>
+                    <a href="{% url 'driver_profile' %}" class="nav-link">
+                        <i class="fas fa-user"></i> Profile
+                    </a>
+                    <a href="{% url 'logout' %}" class="logout-btn">
+                        <i class="fas fa-sign-out-alt"></i> Logout
+                    </a>
+                </nav>
+                <div class="profile-btn">
+                    <div class="avatar">{{ driver.driver_name|make_list|first|upper }}</div>
+                    <span>{{ driver.driver_name }}</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Welcome Banner -->
+        <div class="welcome-banner">
+            <h2>Welcome Back, {{ driver.driver_name }}!</h2>
+            <p>Monitor your driving performance, review incidents, and improve your safety score in real-time.</p>
+            <div class="driver-status" style="margin-top: 1.5rem;">
+                <span class="status-dot"></span>
+                <span>Driving Status: {% if driver.is_active %}ACTIVE{% else %}OFFLINE{% endif %}</span>
+            </div>
+        </div>
+
+        <!-- Stats Overview -->
+
+
+        <!-- Dashboard Grid -->
+        <div class="dashboard-grid">
+            <!-- Profile Section -->
+            <div class="card profile-card">
+                <div class="profile-avatar">
+                    {{ driver.driver_name|make_list|first|upper }}
+                </div>
+                <div class="profile-info">
+                    <h3>{{ driver.driver_name }}</h3>
+                    <p><i class="fas fa-id-card"></i> License: {{ driver.license_info }}</p>
+                    <p><i class="fas fa-envelope"></i> {{ driver.email }}</p>
+                    <p><i class="fas fa-phone"></i> {{ driver.contact_info }}</p>
+                    <span class="profile-status">
+                        <i class="fas {% if driver.is_authorized %}fa-check-circle{% else %}fa-clock{% endif %}"></i>
+                        {% if driver.is_authorized %} Authorized Driver {% else %} Pending Authorization {% endif %}
+                    </span>
+                </div>
+
+            </div>
+
+            <!-- Safety Score -->
+            <div class="card score-card">
+                <div class="section-title">
+                    <h2><i class="fas fa-chart-line"></i> Safety Score</h2>
+                </div>
+                <div class="score-circle-container">
+                    <div class="score-circle-bg" id="score-circle"></div>
+                    <div class="score-circle-inner">
+                        <span class="score-value">{{ safety_score }}</span>
+                        <span class="score-label">Out of 100</span>
+                    </div>
+                </div>
+                <p class="score-description">Excellent Driving Performance!</p>
+                <p style="color: var(--text-secondary); font-size: 0.9rem; margin-top: 0.5rem;">
+                    Top {{ safety_percentile|default:"15" }}% of all drivers
+                </p>
+            </div>
+
+            <!-- Analytics -->
+
+
+            <!-- Alerts -->
+
+
+            <!-- Incident History -->
+            <div class="card history-card">
+                <div class="section-title">
+                    <h2><i class="fas fa-history"></i> Incident History</h2>
+                    <span style="color: var(--text-secondary); font-size: 0.9rem;">{{ incidents|length }} total</span>
+                </div>
+                {% if incidents %}
+                <div class="table-container">
+                    <table class="incidents-table">
+                        <thead>
+                            <tr>
+                                <th>Time</th>
+                                <th>Type</th>
+                                <th>Severity</th>
+                                <th>Evidence</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for incident in incidents|slice:":5" %}
+                            <tr>
+                                <td style="color: var(--text-main); font-weight: 500;">{{ incident.timestamp|date:"M d, H:i" }}</td>
+                                <td>
+                                    <div style="display: flex; align-items: center; gap: 8px;">
+                                        {% if incident.incident_type == 'Drowsiness' %}
+                                        <i class="fas fa-bed" style="color: var(--warning-color);"></i>
+                                        {% elif incident.incident_type == 'Phone Usage' %}
+                                        <i class="fas fa-mobile-alt" style="color: var(--danger-color);"></i>
+                                        {% elif incident.incident_type == 'Speeding' %}
+                                        <i class="fas fa-tachometer-alt" style="color: var(--danger-color);"></i>
+                                        {% else %}
+                                        <i class="fas fa-exclamation" style="color: var(--accent-color);"></i>
+                                        {% endif %}
+                                        {{ incident.incident_type }}
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="status-badge 
+                                        {% if incident.severity == 'Low' %}reviewed
+                                        {% elif incident.severity == 'Medium' %}pending
+                                        {% else %}critical{% endif %}">
+                                        {{ incident.severity }}
+                                    </span>
+                                </td>
+                                <td>
+                                    {% if incident.image %}
+                                    <div class="incident-image">
+                                        <img src="{{ incident.image.url }}" alt="Incident">
+                                        <div class="incident-image-overlay">
+                                            <i class="fas fa-search-plus" style="color: white; font-size: 1.5rem;"></i>
+                                        </div>
+                                    </div>
+                                    {% else %}
+                                    <div
+                                        style="width: 80px; height: 80px; background: rgba(30, 41, 59, 0.5); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--text-secondary);">
+                                        <i class="fas fa-image"></i>
+                                    </div>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div style="text-align: center; padding: 3rem; color: var(--text-secondary);">
+                    <div style="font-size: 4rem; margin-bottom: 1rem; opacity: 0.5;">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <p style="font-size: 1.2rem; margin-bottom: 0.5rem;">No incidents recorded</p>
+                    <p style="font-size: 0.95rem;">Perfect driving record!</p>
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Safety Tips -->
+            <div class="card tips-card">
+                <div class="section-title">
+                    <h2><i class="fas fa-lightbulb"></i> Safety Tips</h2>
+                    <span style="color: var(--text-secondary); font-size: 0.9rem;">For You</span>
+                </div>
+                {% for tip in safety_tips %}
+                <div class="tip-item">
+                    <div class="tip-icon">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <div class="tip-text">{{ tip }}</div>
+                </div>
+                {% empty %}
+                <div style="text-align: center; padding: 2rem; color: var(--text-secondary);">
+                    <div style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.5;">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p style="font-size: 1rem;">Your driving is excellent! Keep up the good work.</p>
+                </div>
+                {% endfor %}
+            </div>
+
+            <!-- Unauthorized Access Attempts -->
+            <div class="card history-card" style="grid-column: span 12;">
+                <div class="section-title">
+                    <h2><i class="fas fa-user-secret"></i> Unauthorized Access Attempts</h2>
+                    <span style="color: var(--text-secondary); font-size: 0.9rem;">{{ unauthorized_incidents|length }} total</span>
+                </div>
+                {% if unauthorized_incidents %}
+                <div class="table-container">
+                    <table class="incidents-table">
+                        <thead>
+                            <tr>
+                                <th>Time</th>
+                                <th>Type</th>
+                                <th>Severity</th>
+                                <th>Photo</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for incident in unauthorized_incidents %}
+                            <tr>
+                                <td style="color: var(--text-main); font-weight: 500;">{{ incident.timestamp|date:"M d, H:i" }}</td>
+                                <td>
+                                    <div style="display: flex; align-items: center; gap: 8px;">
+                                        <i class="fas fa-user-times" style="color: var(--danger-color);"></i>
+                                        Unauthorized Person
+                                    </div>
+                                </td>
+                                <td>
+                                    <span class="status-badge critical">
+                                        {{ incident.severity }}
+                                    </span>
+                                </td>
+                                <td>
+                                    {% if incident.image %}
+                                    <div class="incident-image">
+                                        <img src="{{ incident.image.url }}" alt="Unauthorized Person Photo">
+                                        <div class="incident-image-overlay">
+                                            <i class="fas fa-search-plus" style="color: white; font-size: 1.5rem;"></i>
+                                        </div>
+                                    </div>
+                                    {% else %}
+                                    <div
+                                        style="width: 80px; height: 80px; background: rgba(30, 41, 59, 0.5); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--text-secondary);">
+                                        <i class="fas fa-image"></i>
+                                    </div>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                {% else %}
+                <div style="text-align: center; padding: 3rem; color: var(--text-secondary);">
+                    <div style="font-size: 4rem; margin-bottom: 1rem; opacity: 0.5;">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <p style="font-size: 1.2rem; margin-bottom: 0.5rem;">No unauthorized access attempts</p>
+                    <p style="font-size: 0.95rem;">Your vehicle is secure!</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <div class="container">
+                <div class="system-status">
+                    <div class="status-item">
+                        <div class="status-dot online"></div>
+                        <span>AI Monitoring: Active</span>
+                    </div>
+                    <div class="status-item">
+                        <div class="status-dot online"></div>
+                        <span>Safety System: Online</span>
+                    </div>
+                    <div class="status-item">
+                        <div class="status-dot online"></div>
+                        <span>Last Updated: Just now</span>
+                    </div>
+                </div>
+                <p style="margin-bottom: 1rem; font-size: 1.1rem; font-weight: 600;">SafeDrive AI - Driver Monitoring
+                    System</p>
+                <p style="opacity: 0.8; font-size: 0.95rem; margin-bottom: 1.5rem;">
+                    Your safety score: {{ safety_score }} | Rank: {{ driver_rank|default:"#1" }}
+                </p>
+                <div class="copyright">
+                    <p>&copy; 2025 SafeDrive AI. All rights reserved. | Drive Safe!</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Enhanced interactivity
+        document.addEventListener('DOMContentLoaded', function () {
+            // Animated counters for stats
+            function animateCounter(elementId, finalValue, duration = 2000) {
+                const element = document.getElementById(elementId);
+                if (!element) return;
+
+                const startValue = 0;
+                const increment = finalValue / (duration / 16);
+                let currentValue = startValue;
+
+                const timer = setInterval(() => {
+                    currentValue += increment;
+                    if (currentValue >= finalValue) {
+                        element.textContent = finalValue;
+                        clearInterval(timer);
+                    } else {
+                        element.textContent = Math.floor(currentValue);
+                    }
+                }, 16);
+            }
+
+            // Animate stats on load with delays
+
+
+            // Animate progress bar
+            const progressFill = document.getElementById('progress-fill');
+            if (progressFill) {
+                const width = progressFill.style.width;
+                progressFill.style.width = '0';
+                setTimeout(() => {
+                    progressFill.style.width = width;
+                }, 1000);
+            }
+
+            // Animate safety score circle
+            const scoreCircle = document.getElementById('score-circle');
+            if (scoreCircle) {
+                const score = {{ safety_score|default:"85" }};
+        scoreCircle.style.background = `conic-gradient(
+                    var(--success-color) 0% 0%,
+                    rgba(255, 255, 255, 0.1) 0% 100%
+                )`;
+
+        let currentPercent = 0;
+        const interval = setInterval(() => {
+            currentPercent += 1;
+            scoreCircle.style.background = `conic-gradient(
+                        var(--success-color) 0% ${currentPercent}%,
+                        rgba(255, 255, 255, 0.1) ${currentPercent}% 100%
+                    )`;
+
+            if (currentPercent >= score) {
+                clearInterval(interval);
+            }
+        }, 20);
+            }
+
+        // Interactive card effects
+        const cards = document.querySelectorAll('.card');
+        cards.forEach(card => {
+            card.addEventListener('mouseenter', function () {
+                this.style.transform = 'translateY(-10px) scale(1.02)';
+                this.style.boxShadow = '0 25px 50px rgba(0, 0, 0, 0.3)';
+            });
+
+            card.addEventListener('mouseleave', function () {
+                this.style.transform = 'translateY(0) scale(1)';
+                this.style.boxShadow = '0 10px 30px rgba(0, 0, 0, 0.2)';
+            });
+        });
+
+        // Table row highlight
+        const tableRows = document.querySelectorAll('.incidents-table tbody tr');
+        tableRows.forEach(row => {
+            row.addEventListener('mouseenter', function () {
+                this.style.backgroundColor = 'rgba(59, 130, 246, 0.1)';
+            });
+
+            row.addEventListener('mouseleave', function () {
+                this.style.backgroundColor = '';
+            });
+        });
+
+        // Image preview with modal
+        const incidentImages = document.querySelectorAll('.incident-image');
+        incidentImages.forEach(img => {
+            img.addEventListener('click', function (e) {
+                e.stopPropagation();
+
+                const imgSrc = this.querySelector('img')?.src;
+                if (!imgSrc) return;
+
+                // Create modal
+                const modal = document.createElement('div');
+                modal.style.position = 'fixed';
+                modal.style.top = '0';
+                modal.style.left = '0';
+                modal.style.width = '100%';
+                modal.style.height = '100%';
+                modal.style.backgroundColor = 'rgba(0, 0, 0, 0.95)';
+                modal.style.display = 'flex';
+                modal.style.justifyContent = 'center';
+                modal.style.alignItems = 'center';
+                modal.style.zIndex = '2000';
+                modal.style.cursor = 'pointer';
+                modal.style.padding = '20px';
+
+                const modalImg = document.createElement('img');
+                modalImg.src = imgSrc;
+                modalImg.style.maxWidth = '90%';
+                modalImg.style.maxHeight = '90%';
+                modalImg.style.borderRadius = '10px';
+                modalImg.style.boxShadow = '0 20px 60px rgba(0, 0, 0, 0.5)';
+                modalImg.style.objectFit = 'contain';
+
+                modal.appendChild(modalImg);
+                document.body.appendChild(modal);
+
+                // Close modal on click or ESC
+                const closeModal = () => {
+                    document.body.removeChild(modal);
+                    document.removeEventListener('keydown', handleKeyDown);
+                };
+
+                const handleKeyDown = (e) => {
+                    if (e.key === 'Escape') closeModal();
+                };
+
+                modal.addEventListener('click', closeModal);
+                document.addEventListener('keydown', handleKeyDown);
+            });
+        });
+
+        // Simulate live updates
+        setInterval(() => {
+            const statusDot = document.querySelector('.status-dot');
+            if (statusDot) {
+                statusDot.style.animation = 'none';
+                setTimeout(() => {
+                    statusDot.style.animation = 'blink 2s infinite';
+                }, 10);
+            }
+
+            // Update time on alerts
+            const alertTimes = document.querySelectorAll('.alert-time');
+            alertTimes.forEach(time => {
+                if (time.textContent === 'Just now') {
+                    time.textContent = '1 min ago';
+                }
+            });
+        }, 30000); // Every 30 seconds
+
+        // Add keyboard shortcuts
+        document.addEventListener('keydown', function (e) {
+            // Ctrl + D for dashboard refresh
+            if (e.ctrlKey && e.key === 'd') {
+                e.preventDefault();
+                location.reload();
+            }
+
+
+        });
+
+        // Add ripple effect to buttons
+        const buttons = document.querySelectorAll('.profile-btn, .logout-btn, .nav-link');
+        buttons.forEach(button => {
+            button.addEventListener('click', function (e) {
+                if (this.classList.contains('logout-btn') || this.classList.contains('nav-link')) {
+                    return; // Skip for navigation buttons
+                }
+
+                const rect = this.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+
+                const ripple = document.createElement('span');
+                ripple.style.position = 'absolute';
+                ripple.style.width = '0';
+                ripple.style.height = '0';
+                ripple.style.borderRadius = '50%';
+                ripple.style.background = 'rgba(255, 255, 255, 0.3)';
+                ripple.style.transform = 'translate(-50%, -50%)';
+                ripple.style.left = x + 'px';
+                ripple.style.top = y + 'px';
+                ripple.style.animation = 'ripple 0.6s linear';
+
+                this.style.position = 'relative';
+                this.style.overflow = 'hidden';
+                this.appendChild(ripple);
+
+                setTimeout(() => {
+                    ripple.remove();
+                }, 600);
+            });
+        });
+
+        // Add CSS for ripple animation
+        const style = document.createElement('style');
+        style.textContent = `
+                @keyframes ripple {
+                    to {
+                        width: 300px;
+                        height: 300px;
+                        opacity: 0;
+                    }
+                }
+            `;
+        document.head.appendChild(style);
+
+        // Simulate real-time safety score updates
+        setInterval(() => {
+            const scoreElement = document.getElementById('safety-score');
+            if (scoreElement && Math.random() > 0.7) {
+                const currentScore = parseInt(scoreElement.textContent);
+                const change = Math.random() > 0.5 ? 1 : -1;
+                const newScore = Math.max(50, Math.min(100, currentScore + change));
+
+                // Animate the change
+                animateCounter('safety-score', newScore, 500);
+
+                // Update progress bar
+                if (progressFill) {
+                    progressFill.style.width = `${newScore}%`;
+                }
+
+                // Update score circle
+                if (scoreCircle) {
+                    scoreCircle.style.background = `conic-gradient(
+                            var(--success-color) 0% ${newScore}%,
+                            rgba(255, 255, 255, 0.1) ${newScore}% 100%
+                        )`;
+                }
+            }
+        }, 10000); // Every 10 seconds
+        });
+    </script>
+</body>
+
+</html>

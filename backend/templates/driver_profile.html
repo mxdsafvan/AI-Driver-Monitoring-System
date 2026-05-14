@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Driver Profile | SafeDrive AI</title>
+    <!-- Modern Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #1a3a5f;
+            --secondary-color: #4CAF50;
+            --accent-color: #3b82f6;
+            --success-color: #22c55e;
+            --warning-color: #eab308;
+            --danger-color: #ef4444;
+            --background-color: #f5f7fa;
+            --card-bg: #ffffff;
+            --text-main: #333;
+            --text-secondary: #666;
+            --border-color: rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background-color: rgba(26, 58, 95, 0.9);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            margin-left: 10px;
+        }
+
+        .logo-icon {
+            font-size: 2rem;
+            color: var(--secondary-color);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .profile-btn {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .profile-btn:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .avatar {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--secondary-color), var(--accent-color));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 800px;
+            margin: 100px auto 40px;
+            padding: 20px;
+        }
+
+        .profile-header-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 2rem;
+        }
+
+        .profile-cover {
+            height: 150px;
+            background: linear-gradient(135deg, var(--primary-color), #2c5282);
+            position: relative;
+        }
+
+        .profile-details {
+            padding: 0 2rem 2rem;
+            position: relative;
+            text-align: center;
+        }
+
+        .profile-big-avatar {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, var(--secondary-color), var(--accent-color));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            font-weight: bold;
+            color: white;
+            border: 5px solid white;
+            margin: -60px auto 1rem;
+            position: relative;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .profile-name {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .profile-role {
+            display: inline-block;
+            background: #e0f2fe;
+            color: #0369a1;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            text-align: left;
+            margin-top: 1rem;
+        }
+
+        .info-item {
+            padding: 1rem;
+            background: #f8fafc;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
+        .info-label {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-bottom: 4px;
+            display: block;
+        }
+
+        .info-value {
+            font-size: 1.1rem;
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .edit-btn {
+            display: inline-block;
+            margin-top: 2rem;
+            padding: 10px 24px;
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: background 0.3s;
+        }
+
+        .edit-btn:hover {
+            background: #2563eb;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem 0;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <a href="{% url 'driver_dashboard' %}"
+                    style="text-decoration:none; display:flex; align-items:center; color:white;">
+                    <span class="logo-icon">🚗</span>
+                    <h1>SafeDrive AI</h1>
+                </a>
+            </div>
+            <div class="user-info">
+                <nav style="display: flex; gap: 1.5rem;">
+                    <a href="{% url 'driver_dashboard' %}"
+                        style="color: white; text-decoration: none; font-weight: 500; transition: color 0.3s; opacity: 0.8;">Dashboard</a>
+                    <a href="{% url 'driver_chat' %}"
+                        style="color: white; text-decoration: none; font-weight: 500; transition: color 0.3s; position: relative;">
+                        Chat
+                        {% if unread_count > 0 %}
+                        <span
+                            style="position: absolute; top: -8px; right: -12px; background: #ef4444; color: white; font-size: 0.7rem; padding: 2px 6px; border-radius: 50%; border: 2px solid var(--primary-color);">{{
+                            unread_count }}</span>
+                        {% endif %}
+                    </a>
+                    <a href="{% url 'driver_profile' %}"
+                        style="color: white; text-decoration: none; font-weight: 500; transition: color 0.3s; border-bottom: 2px solid var(--secondary-color);">Profile</a>
+                    <a href="{% url 'logout' %}"
+                        style="color: white; text-decoration: none; font-weight: 500; transition: color 0.3s;">Logout</a>
+                </nav>
+                <div class="profile-btn">
+                    <div class="avatar">{{ driver.driver_name|make_list|first|upper }}</div>
+                    <span>{{ driver.driver_name }}</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+
+        <div class="profile-header-card">
+            <div class="profile-cover"></div>
+            <div class="profile-details">
+                <div class="profile-big-avatar">
+                    {{ driver.driver_name|make_list|first|upper }}
+                </div>
+                <h2 class="profile-name">{{ driver.driver_name }}</h2>
+                <div class="profile-role">Authorized Driver</div>
+
+                <div class="info-grid">
+                    <div class="info-item">
+                        <span class="info-label">Email Address</span>
+                        <div class="info-value">{{ driver.email }}</div>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Contact Number</span>
+                        <div class="info-value">{{ driver.contact_info }}</div>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">License Number</span>
+                        <div class="info-value">{{ driver.license_info }}</div>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Date Joined</span>
+                        <div class="info-value">{{ driver.date_added|date:"F d, Y" }}</div>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Authorization Status</span>
+                        <div class="info-value">
+                            {% if driver.is_authorized %}
+                            <span style="color: var(--success-color);">Active</span>
+                            {% else %}
+                            <span style="color: var(--warning-color);">Pending</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Current Rating</span>
+                        <div class="info-value">{{ driver.rating }} / 100</div>
+                    </div>
+                </div>
+
+                <a href="#" class="edit-btn">Edit Profile</a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container" style="margin-top: 0;">
+            <p>&copy; 2025 SafeDrive AI. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+
+</html>

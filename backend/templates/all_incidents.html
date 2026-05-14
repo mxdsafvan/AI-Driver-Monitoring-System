@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Incidents | SafeDrive AI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #1a3a5f;
+            --secondary-color: #4CAF50;
+            --accent-color: #3b82f6;
+            --accent-light: #60a5fa;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --success-color: #10b981;
+            --background-color: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.8);
+            --card-bg-solid: #1e293b;
+            --text-main: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --border-color: rgba(148, 163, 184, 0.1);
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #334155 100%);
+            color: var(--text-main);
+            line-height: 1.6;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background Elements */
+        .bg-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .bg-element {
+            position: absolute;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 50%;
+            opacity: 0.1;
+            animation: float 20s infinite linear;
+        }
+
+        .bg-element:nth-child(1) {
+            width: 300px;
+            height: 300px;
+            top: -100px;
+            left: -100px;
+            animation-delay: 0s;
+        }
+
+        .bg-element:nth-child(2) {
+            width: 200px;
+            height: 200px;
+            top: 50%;
+            right: -50px;
+            animation-delay: -5s;
+            animation-direction: reverse;
+        }
+
+        .bg-element:nth-child(3) {
+            width: 150px;
+            height: 150px;
+            bottom: -50px;
+            left: 20%;
+            animation-delay: -10s;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+
+            25% {
+                transform: translate(50px, 50px) rotate(90deg);
+            }
+
+            50% {
+                transform: translate(0, 100px) rotate(180deg);
+            }
+
+            75% {
+                transform: translate(-50px, 50px) rotate(270deg);
+            }
+
+            100% {
+                transform: translate(0, 0) rotate(360deg);
+            }
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(90deg, rgba(26, 58, 95, 0.95) 0%, rgba(15, 23, 42, 0.95) 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .header-content {
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 0 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            position: relative;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            filter: drop-shadow(0 0 10px rgba(76, 175, 80, 0.3));
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, #fff 0%, var(--accent-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 0;
+        }
+
+        .admin-info {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .back-btn {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+            color: white;
+            padding: 10px 22px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border: 1px solid var(--glass-border);
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1600px;
+            margin: 120px auto 40px;
+            padding: 0 30px;
+        }
+
+        .page-header {
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .page-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: white;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Table Card */
+        .card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(10px);
+            overflow: hidden;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            background: rgba(15, 23, 42, 0.8);
+            color: var(--text-secondary);
+            font-weight: 600;
+            padding: 1.2rem;
+            text-align: left;
+            border-bottom: 2px solid var(--border-color);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: 1.5rem 1.2rem;
+            border-bottom: 1px solid var(--border-color);
+            color: var(--text-main);
+        }
+
+        tr:hover {
+            background: rgba(59, 130, 246, 0.05);
+        }
+
+        .incident-type {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+        }
+
+        .type-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .drowsiness .type-icon {
+            background: rgba(59, 130, 246, 0.2);
+            color: #60a5fa;
+        }
+
+        .phone .type-icon {
+            background: rgba(168, 85, 247, 0.2);
+            color: #c084fc;
+        }
+
+        .speeding .type-icon {
+            background: rgba(239, 68, 68, 0.2);
+            color: #f87171;
+        }
+
+        .other .type-icon {
+            background: rgba(234, 179, 8, 0.2);
+            color: #facc15;
+        }
+
+        .severity-badge {
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .severity-low {
+            background: rgba(16, 185, 129, 0.2);
+            color: #34d399;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .severity-medium {
+            background: rgba(245, 158, 11, 0.2);
+            color: #fbbf24;
+            border: 1px solid rgba(245, 158, 11, 0.3);
+        }
+
+        .severity-high {
+            background: rgba(239, 68, 68, 0.2);
+            color: #f87171;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+
+        .driver-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .driver-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+        }
+
+        .timestamp {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .incident-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 8px;
+            object-fit: cover;
+            border: 2px solid var(--border-color);
+            transition: transform 0.3s;
+            cursor: pointer;
+        }
+
+        .incident-img:hover {
+            transform: scale(2);
+            z-index: 10;
+            position: relative;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+        }
+
+        .no-img {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 20px;
+                margin-top: 100px;
+            }
+
+            th,
+            td {
+                padding: 1rem;
+            }
+
+            .hide-mobile {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Background -->
+    <div class="bg-elements">
+        <div class="bg-element"></div>
+        <div class="bg-element"></div>
+        <div class="bg-element"></div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <a href="{% url 'admin_dashboard' %}" class="logo">
+                <span class="logo-icon">👑</span>
+                <h1>SafeDrive AI Admin</h1>
+            </a>
+            <div class="admin-info">
+                <a href="{% url 'admin_dashboard' %}" class="back-btn">
+                    <i class="fas fa-arrow-left"></i> Back to Dashboard
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <div class="page-header">
+            <h2 class="page-title">Incident Log</h2>
+            <div style="color: var(--text-secondary);">
+                Total Incidents: {{ incidents|length }}
+            </div>
+        </div>
+
+        <div class="card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Incident Type</th>
+                        <th>Severity</th>
+                        <th>Driver</th>
+                        <th class="hide-mobile">Date & Time</th>
+                        <th>Evidence</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for incident in incidents %}
+                    <tr>
+                        <td>
+                            <div
+                                class="incident-type {% if incident.incident_type == 'Drowsiness' %}drowsiness{% elif incident.incident_type == 'Phone Usage' %}phone{% elif incident.incident_type == 'Speeding' %}speeding{% else %}other{% endif %}">
+                                <div class="type-icon">
+                                    {% if incident.incident_type == 'Drowsiness' %}
+                                    <i class="fas fa-bed"></i>
+                                    {% elif incident.incident_type == 'Phone Usage' %}
+                                    <i class="fas fa-mobile-alt"></i>
+                                    {% elif incident.incident_type == 'Speeding' %}
+                                    <i class="fas fa-tachometer-alt"></i>
+                                    {% else %}
+                                    <i class="fas fa-exclamation-triangle"></i>
+                                    {% endif %}
+                                </div>
+                                <span>{{ incident.incident_type }}</span>
+                            </div>
+                        </td>
+                        <td>
+                            <span
+                                class="severity-badge {% if incident.severity == 'High' %}severity-high{% elif incident.severity == 'Medium' %}severity-medium{% else %}severity-low{% endif %}">
+                                {{ incident.severity }}
+                            </span>
+                        </td>
+                        <td>
+                            <div class="driver-info">
+                                {% if incident.driver %}
+                                <div class="driver-avatar">
+                                    {{ incident.driver.driver_name|make_list|first|upper }}
+                                </div>
+                                <div>
+                                    <div style="font-weight: 600;">{{ incident.driver.driver_name }}</div>
+                                    <div style="font-size: 0.8rem; color: var(--text-secondary);">{{ incident.driver.email }}</div>
+                                </div>
+                                {% else %}
+                                <div class="driver-avatar" style="background: linear-gradient(135deg, #ef4444, #dc2626);">
+                                    <i class="fas fa-user-secret"></i>
+                                </div>
+                                <div>
+                                    <div style="font-weight: 600;">Unknown Person</div>
+                                    <div style="font-size: 0.8rem; color: var(--text-secondary);">Unauthorized Access</div>
+                                </div>
+                                {% endif %}
+                            </div>
+                        </td>
+                        <td class="hide-mobile">
+                            <div class="timestamp">
+                                <div><i class="far fa-calendar"></i> {{ incident.timestamp|date:"M d, Y" }}</div>
+                                <div style="margin-top: 4px;"><i class="far fa-clock"></i> {{ incident.timestamp|time:"H:i" }}</div>
+                            </div>
+                        </td>
+                        <td>
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                {% if incident.image %}
+                                <img src="{{ incident.image.url }}" alt="Incident Evidence" class="incident-img"
+                                    onclick="openModal(this.src)">
+                                {% else %}
+                                <div class="no-img" title="No evidence image">
+                                    <i class="fas fa-image-slash"></i>
+                                </div>
+                                {% endif %}
+                                <form action="{% url 'delete_incident' incident.id %}" method="POST" onsubmit="return confirm('Are you sure you want to delete this incident image?');">
+                                    {% csrf_token %}
+                                    <button type="submit" style="background:var(--danger-color); color:white; border:none; padding:8px 12px; border-radius:5px; cursor:pointer;" title="Delete Incident">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="5" style="text-align: center; padding: 4rem;">
+                            <div
+                                style="font-size: 3rem; color: var(--text-secondary); margin-bottom: 1rem; opacity: 0.5;">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <h3>No Incidents Recorded</h3>
+                            <p style="color: var(--text-secondary);">No violations have been logged in the system.</p>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Image Modal -->
+    <div id="imageModal"
+        style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); z-index: 2000; justify-content: center; align-items: center; cursor: pointer;"
+        onclick="this.style.display='none'">
+        <img id="modalImg" src=""
+            style="max-width: 90%; max-height: 90%; border-radius: 10px; box-shadow: 0 0 50px rgba(0,0,0,0.5);">
+    </div>
+
+    <script>
+        function openModal(src) {
+            document.getElementById('modalImg').src = src;
+            document.getElementById('imageModal').style.display = 'flex';
+        }
+    </script>
+</body>
+
+</html>
